@@ -12,7 +12,7 @@ const modules = [
   { id: "01", name: "MODERATION", image: "Moderation.png", type: "COMMUNITY SAFETY", copy: "Keep conversations healthy with configurable safeguards and clear moderation workflows.", detail: "Auto moderation · warnings · logs · custom filters", icon: Shield, tone: "acid", stat: "ALWAYS ON" },
   { id: "02", name: "GIVEAWAYS", image: "Giveaways.png", type: "COMMUNITY REWARDS", copy: "Run community giveaways and make special moments easy to organise.", detail: "Prize entries · eligibility · winners · scheduling", icon: Gift, tone: "violet", stat: "SHARE THE LOVE" },
   { id: "03", name: "GAMES TRACKER", image: "Games Tracker.png", type: "LIVE GAME DATA", copy: "Bring game activity and updates into the places your community already gathers.", detail: "Game stats · updates · activity tracking", icon: Gamepad2, tone: "orange", stat: "GAME ON" },
-  { id: "04", name: "INVITES", image: "Invites.png", type: "COMMUNITY GROWTH", copy: "Understand how your community grows and recognise the people bringing others in.", detail: "Invite links · referrals · join tracking", icon: UserPlus, tone: "blue", stat: "GROW TOGETHER" },
+  { id: "04", name: "INVITES TRACKER", image: "Invites.png", type: "COMMUNITY GROWTH", copy: "Understand how your community grows and recognise the people bringing others in.", detail: "Invite links · referrals · join tracking", icon: UserPlus, tone: "blue", stat: "GROW TOGETHER" },
   { id: "05", name: "COMMISSIONS", image: "Commissions.png", type: "CREATOR WORKFLOW", copy: "Keep commission requests, progress and client conversations organised.", detail: "Requests · status updates · client workflow", icon: Briefcase, tone: "pink", stat: "WORK IN PROGRESS" },
   { id: "06", name: "ROBLOX", image: "Roblox.png", type: "GAME INTEGRATION", copy: "Connect your community to Roblox experiences, groups and game activity.", detail: "Roblox integration · group links · game data", icon: Blocks, tone: "violet", stat: "CONNECTED" },
   { id: "07", name: "HYTALE", image: "Hytale.png", type: "GAME INTEGRATION", copy: "Bring Hytale community information and activity closer to your server.", detail: "Hytale integration · community updates · links", icon: Pickaxe, tone: "green", stat: "CONNECTED" },
@@ -21,7 +21,7 @@ const modules = [
   { id: "10", name: "PTERODACTYL", image: "Pterodactyl.png", type: "SERVER MANAGEMENT", copy: "Bring game-server management signals and useful status information together.", detail: "Server status · power actions · monitoring", icon: Server, tone: "blue", stat: "SERVER ONLINE" },
   { id: "11", name: "XENFORO", image: "Xenforo.png", type: "FORUM INTEGRATION", copy: "Connect your forum community with your Discord space.", detail: "Forum activity · member links · notifications", icon: Globe, tone: "violet", stat: "BRIDGE COMMUNITIES" },
   { id: "12", name: "LEVELS", image: "Levels.png", type: "PARTICIPATION ENGINE", copy: "Reward the people who make your community worth returning to.", detail: "XP rules · ranks · rewards · leaderboards", icon: Gauge, tone: "acid", stat: "MEMBER XP" },
-  { id: "13", name: "FORTNITE", image: "Fortnite.png", type: "GAME INTEGRATION", copy: "Bring Fortnite-related player and community information into your server.", detail: "Player lookups · stats · game updates", icon: Crosshair, tone: "orange", stat: "DROP IN" },
+  { id: "13", name: "FORTNITE INTEGRATION", image: "Fortnite.png", type: "GAME INTEGRATION", copy: "Bring Fortnite-related player and community information into your server.", detail: "Player lookups · stats · game updates", icon: Crosshair, tone: "orange", stat: "DROP IN" },
   { id: "14", name: "ACHIEVEMENTS", image: "Achievements.png", type: "MILESTONE SYSTEM", copy: "Celebrate milestones and give members goals worth reaching.", detail: "Milestones · badges · unlocks · rewards", icon: Award, tone: "pink", stat: "EARN YOURS" },
   { id: "15", name: "AI", image: "AI.png", type: "INTELLIGENT TOOLS", copy: "Add helpful AI-powered experiences to your community workflows.", detail: "AI assistance · prompts · smart responses", icon: Sparkles, tone: "violet", stat: "THINK DIFFERENT" },
   { id: "16", name: "SUPPORT", image: "Support.png", type: "TEAM WORKFLOW", copy: "Turn requests into conversations your team can follow from start to finish.", detail: "Tickets · private threads · handoff · transcripts", icon: Headphones, tone: "blue", stat: "IN GOOD HANDS" },
@@ -161,12 +161,65 @@ function ThemeCustomizer() {
   </div>;
 }
 
+
+const featureTabs = [
+  { id: "modules", label: "MODULE SELECTOR", eyebrow: "01 / MODULES", title: "Only the tools you need.", copy: "Switch capabilities on or off, see what each module includes and shape your bot around your server.", rows: [["Finance", "Manage your finances", true], ["Invites", "Track invites and rewards", true], ["Support", "Create and manage tickets", true], ["Giveaways", "Create community giveaways", false], ["Moderation", "Keep your server safe", false]] },
+  { id: "console", label: "LIVE CONSOLE", eyebrow: "02 / CONSOLE", title: "See what is happening.", copy: "Follow structured activity, inspect live logs and run commands from one clear workspace.", rows: [["3:55:09 PM", "INFO  modules/utilities/reminder registered", true], ["3:55:09 PM", "INFO  modules/utilities/serverinfo registered", true], ["3:55:10 PM", "INFO  Commands registered successfully", true], ["3:55:10 PM", "INFO  config-api listening", true]] },
+  { id: "team", label: "TEAM ACCESS", eyebrow: "03 / TEAM", title: "Share the work, not the keys.", copy: "Give trusted roles access to the areas they need, while ownership and sensitive settings stay yours.", rows: [["Modules", "Turn modules on and off", true], ["Configure", "Per-server settings and saved replies", true], ["Console", "Live logs and console view", false], ["Appearance", "Status, branding and profile look", true]] },
+  { id: "functions", label: "FUNCTIONS", eyebrow: "04 / FUNCTIONS", title: "Automate the everyday.", copy: "Create rules around the events that matter, then connect triggers to useful actions.", rows: [["Welcome joiners", "Trigger: Member joins", true], ["Role updates", "Trigger: Member role changes", true], ["Ticket follow-up", "Trigger: Ticket closes", false]] },
+  { id: "appearance", label: "APPEARANCE", eyebrow: "05 / APPEARANCE", title: "Make it feel like your bot.", copy: "Set the profile name and avatar members see on Discord, with changes applied straight away.", rows: [["Bot name", "Bot Name", true], ["Avatar", "Upload PNG, JPEG, GIF or WebP", true]] },
+  { id: "messages", label: "MESSAGE EDITOR", eyebrow: "06 / MESSAGES", title: "Make every message sound right.", copy: "Edit templates, preview embeds and manage wording across your modules without editing code.", rows: [["Footer", "Shared message footer", true], ["Packages & invoices", "5 templates", true], ["Auctions", "3 templates", true]] },
+];
+
+function FeatureShowcase() {
+  const [tab, setTab] = useState("modules");
+  const selected = featureTabs.find(item => item.id === tab) ?? featureTabs[0];
+  return <section className="feature-showcase section-pad" id="features">
+    <div className="section-top reveal"><span>04 / THE CONTROL ROOM</span><span>BUILT TO STAY CLEAR</span></div>
+    <div className="feature-heading"><h2 className="reveal">A BETTER WAY<br/><i>TO BUILD.</i></h2><p className="reveal">The tools behind your bot, brought together in one considered space. Explore the parts of the control room.</p></div>
+    <div className="feature-tabs" role="tablist" aria-label="Control room features">
+      {featureTabs.map(item => <button key={item.id} role="tab" aria-selected={tab === item.id} className={tab === item.id ? "feature-tab selected" : "feature-tab"} onClick={() => setTab(item.id)}>{item.label}</button>)}
+    </div>
+    <div className="feature-layout" key={selected.id}>
+      <div className="feature-copy">
+        <span>{selected.eyebrow}</span><h3>{selected.title}</h3><p>{selected.copy}</p>
+        <div className="feature-pagination">{featureTabs.map((item, i) => <button key={item.id} aria-label={`Show ${item.label}`} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}>{String(i + 1).padStart(2, "0")}</button>)}</div>
+      </div>
+      <div className={`feature-preview preview-${selected.id}`}>
+        <div className="preview-top"><span><i/><i/><i/></span><b>BUILD A BOT / {selected.label}</b><small>LIVE PREVIEW</small></div>
+        <div className="preview-body">
+          <aside className="preview-sidebar"><b><Bot size={16}/> WORKSPACE</b><span>Overview</span><span className={tab === "modules" ? "on" : ""}>Modules</span><span className={tab === "console" ? "on" : ""}>Console</span><span className={tab === "team" ? "on" : ""}>Team</span><span className={tab === "appearance" ? "on" : ""}>Appearance</span></aside>
+          <div className="preview-main"><div className="preview-kicker">{selected.eyebrow}</div><h4>{selected.label === "MODULE SELECTOR" ? "Your modules" : selected.label === "LIVE CONSOLE" ? "Recent activity" : selected.label === "TEAM ACCESS" ? "Team access" : selected.label === "FUNCTIONS" ? "Rules" : selected.label === "APPEARANCE" ? "Bot profile" : "Message templates"}</h4>
+            {tab === "appearance" && <div className="preview-profile"><div className="preview-avatar"><Bot/></div><div><b>Bot Name</b><small>Current Discord profile</small></div></div>}
+            {tab === "functions" && <div className="preview-rule"><b>New rule</b><span>Rule name　 Welcome joiners</span><span>Trigger　 Member joins</span><span>Actions　 + Add action</span></div>}
+            {tab === "messages" && <div className="preview-embed"><b>Bot Name <small>APP</small></b><div>Embed　 Module message<div className="preview-input">Footer text (e.g. discord.gg/your-server)</div></div></div>}
+            <div className="preview-rows">{selected.rows.map((row, i) => <div className="preview-row" key={row[0]}><div><b>{row[0]}</b><small>{row[1]}</small></div>{tab === "modules" ? <i className={row[2] ? "toggle on" : "toggle"}/> : tab === "team" ? <i className={row[2] ? "check on" : "check"}/> : tab === "console" ? <em>INFO</em> : <i className="row-chevron">↗</i>}</div>)}</div>
+            <div className="preview-foot"><span>● CONNECTED</span><span>CHANGES SAVED AUTOMATICALLY</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function PublishingSection() {
+  return <section className="publishing-section section-pad" id="publishing">
+    <div className="section-top reveal"><span>05 / THE ECOSYSTEM</span><span>MADE BY THE COMMUNITY</span></div>
+    <div className="publishing-layout">
+      <div><span className="publisher-tag"><Sparkles size={14}/> BUILD BEYOND THE BUILT-IN</span><h2 className="reveal">HAVE AN IDEA?<br/><i>MAKE IT A MODULE.</i></h2></div>
+      <div className="publishing-copy reveal"><p className="publisher-lead">Turn what you know into something the whole community can use.</p><p>Become a Build a Bot Publisher. Create your own modules, shape the experience, and publish your work to the marketplace for server owners to discover and deploy.</p><a className="publisher-link" href="#start">BECOME A PUBLISHER <ArrowUpRight size={16}/></a></div>
+    </div>
+    <div className="publisher-steps"><div><span>01</span><b>CREATE</b><small>Build a module around your idea.</small></div><div><span>02</span><b>PUBLISH</b><small>Share it with the Build a Bot community.</small></div><div><span>03</span><b>GROW</b><small>Reach servers and keep improving your work.</small></div></div>
+  </section>;
+}
+
 export default function HomePage() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
   const galleryReady = useRef(false);
   const wrapping = useRef(false);
+  const dragState = useRef<{ pointerId: number; startX: number; startScroll: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     const gallery = galleryRef.current;
@@ -179,6 +232,27 @@ export default function HomePage() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const handleGalleryPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    dragState.current = { pointerId: event.pointerId, startX: event.clientX, startScroll: gallery.scrollLeft, moved: false };
+    gallery.classList.add("is-dragging");
+    gallery.setPointerCapture(event.pointerId);
+  };
+  const handleGalleryPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragState.current;
+    const gallery = galleryRef.current;
+    if (!drag || !gallery || drag.pointerId !== event.pointerId) return;
+    const delta = event.clientX - drag.startX;
+    if (Math.abs(delta) > 4) drag.moved = true;
+    if (drag.moved) gallery.scrollLeft = drag.startScroll - delta;
+  };
+  const handleGalleryPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const gallery = galleryRef.current;
+    if (dragState.current?.pointerId === event.pointerId) dragState.current = null;
+    gallery?.classList.remove("is-dragging");
+  };
   const handleGalleryScroll = () => {
     const gallery = galleryRef.current;
     if (!gallery || !galleryReady.current || wrapping.current) return;
@@ -215,7 +289,7 @@ export default function HomePage() {
       <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
         <a href="#platform" onClick={() => setMenuOpen(false)}>PLATFORM</a>
         <a href="#modules" onClick={() => setMenuOpen(false)}>MODULES</a>
-        <a href="#studio" onClick={() => setMenuOpen(false)}>CONTROL ROOM</a>
+        <a href="#features" onClick={() => setMenuOpen(false)}>FEATURES</a><a href="#publishing" onClick={() => setMenuOpen(false)}>PUBLISH</a>
       </nav>
       <div className="nav-actions"><a className="nav-signin" href="#start">SIGN IN</a><a className="nav-button" href="#start" data-cursor>BUILD YOUR BOT <ArrowUpRight size={14}/></a></div>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
@@ -259,7 +333,7 @@ export default function HomePage() {
             <button type="button" aria-label="Scroll modules right" onClick={() => scrollModules(1)}><ArrowDownRight size={17}/></button>
           </div>
         </div>
-        <div className="module-gallery" ref={galleryRef} role="list" aria-label="Explore all 30 modules" onScroll={handleGalleryScroll}>
+        <div className="module-gallery" ref={galleryRef} role="list" aria-label="Explore all 30 modules" onScroll={handleGalleryScroll} onPointerDown={handleGalleryPointerDown} onPointerMove={handleGalleryPointerMove} onPointerUp={handleGalleryPointerUp} onPointerCancel={handleGalleryPointerUp}>
           {Array.from({ length: 3 }, (_, copy) => modules.map((m, i) => (
             <button
               role="listitem"
@@ -300,6 +374,9 @@ export default function HomePage() {
         <div className="window-content"><aside><b><Bot size={18}/> WORKSPACE</b><small>OVERVIEW</small><span className="current">◈ Dashboard</span><span>▧ Modules</span><span>⌘ Activity</span><span>⚙ Settings</span><div className="workspace-status"><i/> YOUR COMMUNITY<br/><small>CONNECTED</small></div></aside><div className="window-main"><small>YOUR SPACE / AT A GLANCE</small><h3>Everything in its place.</h3><p>A snapshot of your community toolkit.</p><div className="metrics"><div><small>BOT STATUS</small><b>● ONLINE</b><span>Running smoothly</span></div><div><small>ACTIVE MODULES</small><b>04 <i>/ 30</i></b><span>Configured for you</span></div><div><small>UPTIME</small><b>99.9%</b><span>Last 30 days</span></div></div><div className="activity"><b>RECENT ACTIVITY</b><p><i>09:41</i> <strong>MODULE</strong> Moderation is ready</p><p><i>09:38</i> <strong>UPDATE</strong> Workspace preferences saved</p><p><i>09:32</i> <strong>STATUS</strong> Connection established</p></div></div></div>
       </div>
     </section>
+
+    <FeatureShowcase/>
+    <PublishingSection/>
 
     <section className="closing section-pad" id="start"><div className="section-top reveal"><span>04 / YOUR NEXT MOVE</span><span>MAKE IT YOURS</span></div><div className="closing-layout"><h2 className="reveal">START WITH<br/><i>WHAT MATTERS.</i></h2><div className="closing-copy reveal"><Sparkles size={24}/><p>Build a space that feels like yours. Begin with the essentials and let it grow from there.</p><a href="https://buildbots.net" className="closing-button" data-cursor>ENTER BUILD A BOT <ArrowUpRight/></a></div></div><div className="closing-foot"><span>BUILD A BOT®</span><span>TOOLS FOR THE COMMUNITIES YOU CREATE.</span><span>© 2026</span></div></section>
     <ThemeCustomizer/>
