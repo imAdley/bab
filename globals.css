@@ -143,3 +143,81 @@ body,.site-shell{background:var(--bg);color:var(--ink)}
 .theme-trigger{background:var(--accent);box-shadow:0 8px 32px rgba(var(--accent-rgb),.35)}
 @media(pointer:coarse){.cursor-pulse{display:none}}
 @media(prefers-reduced-motion:reduce){.cursor-pulse{display:none}}
+
+
+/* Original module artwork, per-card accent colours, and infinite horizontal rail */
+.module-gallery {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 3px 22px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.module-gallery::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.gallery-card {
+  flex: 0 0 205px;
+  min-width: 0;
+  border-color: color-mix(in srgb, var(--module-accent, var(--accent)) 38%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--module-accent, var(--accent)) 20%, #14121a),
+    #0c0b10 72%);
+}
+.gallery-card:before {
+  background: radial-gradient(circle at 50% 24%,
+    color-mix(in srgb, var(--module-accent, var(--accent)) 32%, transparent),
+    transparent 56%);
+}
+.gallery-card.active {
+  flex-basis: 245px;
+  border-color: var(--module-accent, var(--accent));
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--module-accent, var(--accent)) 24%, transparent);
+}
+.gallery-art {
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--module-accent, var(--accent)) 23%, transparent),
+    transparent 62%);
+}
+.gallery-emblem {
+  width: 170px;
+  height: 170px;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--module-accent, var(--accent)) 40%, transparent));
+}
+.gallery-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gallery-info>b,
+.gallery-spark,
+.gallery-card.active .gallery-info>i {
+  color: var(--module-accent, var(--accent));
+}
+.gallery-spark { text-shadow: 0 0 14px var(--module-accent, var(--accent)); }
+:root[data-theme="light"] .gallery-card {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--module-accent, var(--accent)) 19%, #fff),
+    #e7e2f0 78%);
+  border-color: color-mix(in srgb, var(--module-accent, var(--accent)) 42%, transparent);
+}
+:root[data-theme="light"] .gallery-info>b { color: var(--module-accent, var(--accent)); }
+
+@media(max-width:900px) {
+  .gallery-card { flex-basis: 190px; }
+  .gallery-card.active { flex-basis: 220px; }
+  .gallery-emblem { width: 150px; height: 150px; }
+}
+@media(max-width:720px) {
+  .module-gallery { margin-right: -6%; padding-right: 6%; gap: 9px; }
+  .gallery-card { flex-basis: 72vw; }
+  .gallery-card.active { flex-basis: 78vw; }
+  .gallery-emblem { width: 145px; height: 145px; }
+}
