@@ -1,45 +1,66 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, ChevronRight,
-  Command, Gauge, Headphones, Menu, MessageSquare, Music2, Paintbrush, Shield,
-  Sparkles, X, Zap, Layers3
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Award, Blocks, Bot, Briefcase, BarChart3, ChevronRight, Coins, Crosshair, Gamepad2, Gauge, Gift, Globe, Headphones, Heart, Languages, Megaphone, Menu, MessageSquare, Music2, Palette, Paintbrush, Pickaxe, Server, Share2, Shield, ShoppingBag, Sparkles, ThumbsUp, Trophy, UserPlus, UserRound, Users, Wrench, X, Zap
 } from "lucide-react";
 
 const modules = [
-  { id: "01", name: "MODERATION", type: "COMMUNITY SAFETY", copy: "Keep the signal clear. Set the rules once, then let the routine work happen quietly in the background.", detail: "Auto moderation · warnings · logs · custom filters", icon: Shield, tone: "acid", stat: "ALWAYS ON" },
-  { id: "02", name: "LEVELS", type: "PARTICIPATION ENGINE", copy: "Give good conversations somewhere to go. Reward the people who make your community worth returning to.", detail: "XP rules · ranks · rewards · leaderboards", icon: Gauge, tone: "violet", stat: "MEMBER XP" },
-  { id: "03", name: "MUSIC", type: "AUDIO LAYER", copy: "Bring a soundtrack into the room. Simple playback and queue controls, ready when your voice channels are.", detail: "Queues · playback · filters · controls", icon: Music2, tone: "orange", stat: "IN THE FLOW" },
-  { id: "04", name: "SUPPORT", type: "TEAM WORKFLOW", copy: "Turn a request into a conversation your team can actually follow. Nothing important gets lost in the scroll.", detail: "Tickets · private threads · handoff · transcripts", icon: Headphones, tone: "blue", stat: "IN GOOD HANDS" },
-  { id: "05", name: "ENGAGEMENT", type: "COMMUNITY MOMENTUM", copy: "Create little reasons to take part. Make your server feel active without making it feel noisy.", detail: "Polls · prompts · events · reactions", icon: MessageSquare, tone: "pink", stat: "GET INVOLVED" },
-  { id: "06", name: "AUTOMATIONS", type: "CONNECTED SYSTEMS", copy: "Let the small things happen on their own. Build a smoother rhythm around the way your server works.", detail: "Triggers · scheduled actions · workflows", icon: Zap, tone: "acid", stat: "LESS REPETITION" },
+  { id: "01", name: "MODERATION", type: "COMMUNITY SAFETY", copy: "Keep conversations healthy with configurable safeguards and clear moderation workflows.", detail: "Auto moderation · warnings · logs · custom filters", icon: Shield, tone: "acid", stat: "ALWAYS ON" },
+  { id: "02", name: "GIVEAWAYS", type: "COMMUNITY REWARDS", copy: "Run community giveaways and make special moments easy to organise.", detail: "Prize entries · eligibility · winners · scheduling", icon: Gift, tone: "violet", stat: "SHARE THE LOVE" },
+  { id: "03", name: "GAMES TRACKER", type: "LIVE GAME DATA", copy: "Bring game activity and updates into the places your community already gathers.", detail: "Game stats · updates · activity tracking", icon: Gamepad2, tone: "orange", stat: "GAME ON" },
+  { id: "04", name: "INVITES TRACKER", type: "COMMUNITY GROWTH", copy: "Understand how your community grows and recognise the people bringing others in.", detail: "Invite links · referrals · join tracking", icon: UserPlus, tone: "blue", stat: "GROW TOGETHER" },
+  { id: "05", name: "COMMISSIONS", type: "CREATOR WORKFLOW", copy: "Keep commission requests, progress and client conversations organised.", detail: "Requests · status updates · client workflow", icon: Briefcase, tone: "pink", stat: "WORK IN PROGRESS" },
+  { id: "06", name: "ROBLOX", type: "GAME INTEGRATION", copy: "Connect your community to Roblox experiences, groups and game activity.", detail: "Roblox integration · group links · game data", icon: Blocks, tone: "violet", stat: "CONNECTED" },
+  { id: "07", name: "HYTALE", type: "GAME INTEGRATION", copy: "Bring Hytale community information and activity closer to your server.", detail: "Hytale integration · community updates · links", icon: Pickaxe, tone: "green", stat: "CONNECTED" },
+  { id: "08", name: "MINECRAFT", type: "GAME INTEGRATION", copy: "Give players a home for server information, status and community activity.", detail: "Server status · player info · game updates", icon: Blocks, tone: "green", stat: "CRAFT YOUR WORLD" },
+  { id: "09", name: "TEBEX", type: "STORE INTEGRATION", copy: "Connect store activity with your community experience and workflows.", detail: "Store events · purchase updates · notifications", icon: ShoppingBag, tone: "orange", stat: "STORE CONNECTED" },
+  { id: "10", name: "PTERODACTYL", type: "SERVER MANAGEMENT", copy: "Bring game-server management signals and useful status information together.", detail: "Server status · power actions · monitoring", icon: Server, tone: "blue", stat: "SERVER ONLINE" },
+  { id: "11", name: "XENFORO", type: "FORUM INTEGRATION", copy: "Connect your forum community with your Discord space.", detail: "Forum activity · member links · notifications", icon: Globe, tone: "violet", stat: "BRIDGE COMMUNITIES" },
+  { id: "12", name: "LEVELS", type: "PARTICIPATION ENGINE", copy: "Reward the people who make your community worth returning to.", detail: "XP rules · ranks · rewards · leaderboards", icon: Gauge, tone: "acid", stat: "MEMBER XP" },
+  { id: "13", name: "FORTNITE INTEGRATION", type: "GAME INTEGRATION", copy: "Bring Fortnite-related player and community information into your server.", detail: "Player lookups · stats · game updates", icon: Crosshair, tone: "orange", stat: "DROP IN" },
+  { id: "14", name: "ACHIEVEMENTS", type: "MILESTONE SYSTEM", copy: "Celebrate milestones and give members goals worth reaching.", detail: "Milestones · badges · unlocks · rewards", icon: Award, tone: "pink", stat: "EARN YOURS" },
+  { id: "15", name: "AI", type: "INTELLIGENT TOOLS", copy: "Add helpful AI-powered experiences to your community workflows.", detail: "AI assistance · prompts · smart responses", icon: Sparkles, tone: "violet", stat: "THINK DIFFERENT" },
+  { id: "16", name: "SUPPORT", type: "TEAM WORKFLOW", copy: "Turn requests into conversations your team can follow from start to finish.", detail: "Tickets · private threads · handoff · transcripts", icon: Headphones, tone: "blue", stat: "IN GOOD HANDS" },
+  { id: "17", name: "ECONOMY", type: "VIRTUAL ECONOMY", copy: "Create a playful community economy with balances and member activity.", detail: "Balances · currency · rewards · transactions", icon: Coins, tone: "orange", stat: "MAKE IT COUNT" },
+  { id: "18", name: "TRANSLATION", type: "GLOBAL COMMUNITY", copy: "Help members understand one another across language barriers.", detail: "Message translation · language options · accessibility", icon: Languages, tone: "green", stat: "SPEAK EVERY LANGUAGE" },
+  { id: "19", name: "FINANCE", type: "FINANCE TOOLS", copy: "Keep financial information and money-related workflows organised.", detail: "Records · summaries · finance utilities", icon: BarChart3, tone: "blue", stat: "CLEAR OVERVIEW" },
+  { id: "20", name: "GRAPHICS", type: "CREATIVE TOOLS", copy: "Bring visual creativity into your server with useful graphic workflows.", detail: "Creative utilities · image tools · visual content", icon: Palette, tone: "pink", stat: "MAKE IT VISUAL" },
+  { id: "21", name: "LEADERBOARDS", type: "COMMUNITY RANKINGS", copy: "Showcase participation and celebrate the people making an impact.", detail: "Rankings · activity scores · leaderboards", icon: Trophy, tone: "acid", stat: "TOP OF THE BOARD" },
+  { id: "22", name: "MARKETING", type: "COMMUNITY PROMOTION", copy: "Coordinate announcements and help important updates reach your audience.", detail: "Campaigns · announcements · scheduling", icon: Megaphone, tone: "orange", stat: "GET THE WORD OUT" },
+  { id: "23", name: "MINI GAMES", type: "QUICK PLAY", copy: "Give members quick ways to play, compete and interact together.", detail: "Quick games · challenges · casual play", icon: Gamepad2, tone: "violet", stat: "PLAY A ROUND" },
+  { id: "24", name: "MUSIC", type: "AUDIO LAYER", copy: "Bring a soundtrack into the room with simple playback and queue controls.", detail: "Queues · playback · filters · controls", icon: Music2, tone: "blue", stat: "IN THE FLOW" },
+  { id: "25", name: "PROFILES", type: "MEMBER IDENTITY", copy: "Give members a place to express who they are in your community.", detail: "Member profiles · preferences · identity", icon: UserRound, tone: "pink", stat: "YOUR SPACE" },
+  { id: "26", name: "REACTIONS", type: "COMMUNITY INTERACTION", copy: "Make it easy for members to respond, vote and take part.", detail: "Reaction roles · interactive responses · polls", icon: Heart, tone: "red", stat: "MAKE SOME NOISE" },
+  { id: "27", name: "RECRUITMENT", type: "TEAM BUILDING", copy: "Organise applications and help your community find the right people.", detail: "Applications · forms · review workflow", icon: Users, tone: "green", stat: "FIND YOUR PEOPLE" },
+  { id: "28", name: "SOCIALS", type: "SOCIAL CONNECTIONS", copy: "Bring your community's wider online presence into one place.", detail: "Social links · feed updates · notifications", icon: Share2, tone: "violet", stat: "STAY CONNECTED" },
+  { id: "29", name: "UTILITIES", type: "EVERYDAY TOOLS", copy: "A collection of practical tools that make running a server simpler.", detail: "Useful commands · helpers · server utilities", icon: Wrench, tone: "blue", stat: "HANDY BY DESIGN" },
+  { id: "30", name: "UPVOTE", type: "DISCOVERY & SUPPORT", copy: "Make it easier for your community to support and discover your server.", detail: "Upvote reminders · vote tracking · rewards", icon: ThumbsUp, tone: "acid", stat: "SHOW YOUR SUPPORT" },
 ];
 
 function Cursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
+  const pulse = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = 0;
     const move = (e: MouseEvent) => {
-      x = e.clientX; y = e.clientY;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px,${y}px,0)`;
-    };
-    const tick = () => {
-      rx += (x - rx) * .16; ry += (y - ry) * .16;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      raf = requestAnimationFrame(tick);
+      if (pulse.current) {
+        pulse.current.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+        pulse.current.classList.add("cursor-visible");
+      }
     };
     const hover = (e: Event) => {
       const target = e.target as HTMLElement;
       document.body.classList.toggle("cursor-hover", !!target.closest("a,button,[data-cursor]"));
     };
-    addEventListener("mousemove", move); addEventListener("mouseover", hover);
-    raf = requestAnimationFrame(tick);
-    return () => { removeEventListener("mousemove", move); removeEventListener("mouseover", hover); cancelAnimationFrame(raf); };
+    addEventListener("mousemove", move);
+    addEventListener("mouseover", hover);
+    return () => {
+      removeEventListener("mousemove", move);
+      removeEventListener("mouseover", hover);
+    };
   }, []);
-  return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}/></>;
+  return <div className="cursor-pulse" ref={pulse} aria-hidden="true"><span/><i/><b/></div>;
 }
 
 function ShatterField() {
@@ -47,6 +68,7 @@ function ShatterField() {
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext("2d");
     if (!el || !ctx) return;
+    const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#9b7bff";
     const fragments = Array.from({ length: 110 }, (_, i) => ({
       x: Math.random(), y: Math.random(), size: 12 + Math.random() * 70,
       angle: Math.random() * Math.PI * 2, drift: (Math.random() - .5) * 2.6,
@@ -72,7 +94,7 @@ function ShatterField() {
         const dy = (py - innerHeight * .5) * t * .72 + Math.sin(f.angle) * f.size * t + t * t * 120;
         ctx.save(); ctx.translate(px + dx, py + dy); ctx.rotate(f.angle + f.drift * t);
         ctx.globalAlpha = (1 - t) * .8;
-        ctx.fillStyle = ["#c9f36d", "#e7eadf", "#77836a", "#9a88d8"][f.tint];
+        ctx.fillStyle = f.tint === 0 ? accentColor() : ["", "rgba(255,255,255,.82)", "rgba(150,145,165,.65)", "rgba(190,175,220,.72)"][f.tint];
         ctx.beginPath(); ctx.moveTo(-f.size * .55, -f.size * .3);
         ctx.lineTo(f.size * .6, -f.size * .12); ctx.lineTo(-f.size * .05, f.size * .7);
         ctx.closePath(); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.24)"; ctx.lineWidth = .7; ctx.stroke();
@@ -86,29 +108,22 @@ function ShatterField() {
   return <canvas ref={canvas} className="shatter-canvas" aria-hidden="true"/>;
 }
 
+
 function ThemeCustomizer() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"dark" | "light">("dark");
   const [accent, setAccent] = useState("purple");
-
-  const colours = [
-    ["purple", "#9b7bff"],
-    ["blue", "#59a9ff"],
-    ["cyan", "#55dce0"],
-    ["green", "#8edb78"],
-    ["lime", "#c9ed69"],
-    ["orange", "#ff9b5e"],
-    ["pink", "#f18ac5"],
-    ["red", "#f07878"],
-  ];
+  const accents = [
+    ["purple", "#9b7bff"], ["blue", "#59a9ff"], ["cyan", "#55dce0"],
+    ["green", "#8edb78"], ["lime", "#c9ed69"], ["orange", "#ff9b5e"],
+    ["pink", "#f18ac5"], ["red", "#f07878"],
+  ] as const;
 
   useEffect(() => {
     const savedMode = localStorage.getItem("bab-theme-mode");
     const savedAccent = localStorage.getItem("bab-theme-accent");
     if (savedMode === "light" || savedMode === "dark") setMode(savedMode);
-    if (colours.some(([name]) => name === savedAccent)) {
-      setAccent(savedAccent!);
-    }
+    if (accents.some(([name]) => name === savedAccent)) setAccent(savedAccent!);
   }, []);
 
   useEffect(() => {
@@ -118,50 +133,39 @@ function ThemeCustomizer() {
     localStorage.setItem("bab-theme-accent", accent);
   }, [mode, accent]);
 
-  return (
-    <div className="theme-customizer">
-      {open && (
-        <div className="theme-panel">
-          <div className="theme-panel-head">
-            <div><b>APPEARANCE</b><small>MAKE IT YOURS</small></div>
-            <button onClick={() => setOpen(false)}><X size={16}/></button>
-          </div>
-          <div className="theme-option-label">DISPLAY MODE</div>
-          <div className="mode-switch">
-            <button className={mode === "dark" ? "chosen" : ""} onClick={() => setMode("dark")}>DARK</button>
-            <button className={mode === "light" ? "chosen" : ""} onClick={() => setMode("light")}>LIGHT</button>
-          </div>
-          <div className="theme-option-label">ACCENT COLOUR</div>
-          <div className="accent-grid">
-            {colours.map(([name, color]) => (
-              <button
-                key={name}
-                aria-label={`Use ${name}`}
-                className={accent === name ? "accent-swatch active" : "accent-swatch"}
-                style={{ "--swatch": color } as React.CSSProperties}
-                onClick={() => setAccent(name)}
-              >
-                <span/>
-              </button>
-            ))}
-          </div>
-          <small className="theme-note">Saved on this device.</small>
-        </div>
-      )}
-      <button
-        className="theme-trigger"
-        onClick={() => setOpen(!open)}
-        aria-label="Appearance customizer"
-      >
-        <Paintbrush size={20}/>
-      </button>
-    </div>
-  );
+  return <div className="theme-customizer">
+    {open && <div className="theme-panel">
+      <div className="theme-panel-head">
+        <div><b>APPEARANCE</b><small>MAKE IT YOURS</small></div>
+        <button onClick={() => setOpen(false)} aria-label="Close customizer"><X size={16}/></button>
+      </div>
+      <div className="theme-option-label">DISPLAY MODE</div>
+      <div className="mode-switch">
+        <button className={mode === "dark" ? "chosen" : ""} onClick={() => setMode("dark")}>◐ DARK</button>
+        <button className={mode === "light" ? "chosen" : ""} onClick={() => setMode("light")}>☼ LIGHT</button>
+      </div>
+      <div className="theme-option-label">ACCENT COLOUR</div>
+      <div className="accent-grid">
+        {accents.map(([name, color]) => <button key={name} title={name} aria-label={`Use ${name} accent`}
+          className={accent === name ? "accent-swatch active" : "accent-swatch"}
+          style={{ "--swatch": color } as React.CSSProperties}
+          onClick={() => setAccent(name)}><span/></button>)}
+      </div>
+      <small className="theme-note">Your appearance preference is saved on this device.</small>
+    </div>}
+    <button className="theme-trigger" onClick={() => setOpen(!open)} aria-label="Open appearance customizer" aria-expanded={open}>
+      <Paintbrush size={20}/>
+    </button>
+  </div>;
 }
 
 export default function HomePage() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const scrollModules = (direction: number) => {
+    galleryRef.current?.scrollBy({ left: direction * Math.max(260, galleryRef.current.clientWidth * 0.72), behavior: "smooth" });
+  };
   useEffect(() => {
     const nodes = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -216,11 +220,20 @@ export default function HomePage() {
     <section className="modules-section section-pad" id="modules">
       <div className="section-top reveal"><span>02 / THE MODULES</span><span>SELECT A LAYER TO EXPLORE</span></div>
       <div className="modules-heading"><h2 className="reveal">PICK YOUR<br/><i>BUILDING BLOCKS.</i></h2><p className="reveal">A flexible toolkit for the spaces you bring to life. Choose the parts that fit, leave the rest behind.</p></div>
-      <div className="module-gallery" role="list" aria-label="Explore modules">
-        {modules.map((m, i) => { const Icon = m.icon; return <button role="listitem" key={m.id} className={active === i ? `gallery-card active tone-${m.tone}` : `gallery-card tone-${m.tone}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} data-cursor>
-          <div className="gallery-art"><div className="gallery-orbit"/><div className="gallery-emblem"><Icon size={76} strokeWidth={1.05}/></div><span className="gallery-index">{m.id} / 06</span><span className="gallery-spark">✳</span></div>
-          <div className="gallery-info"><small>{m.type}</small><b>{m.name}</b><span>{m.detail}</span><i>{active === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i></div>
-        </button>; })}
+      <div className="module-gallery-wrap">
+        <div className="module-gallery-controls">
+          <span>30 MODULES / SCROLL TO EXPLORE</span>
+          <div>
+            <button type="button" aria-label="Scroll modules left" onClick={() => scrollModules(-1)}><ArrowDownRight className="gallery-left-arrow" size={17}/></button>
+            <button type="button" aria-label="Scroll modules right" onClick={() => scrollModules(1)}><ArrowDownRight size={17}/></button>
+          </div>
+        </div>
+        <div className="module-gallery" ref={galleryRef} role="list" aria-label="Explore all 30 modules">
+          {modules.map((m, i) => { const Icon = m.icon; return <button role="listitem" key={m.id} className={active === i ? `gallery-card active tone-${m.tone}` : `gallery-card tone-${m.tone}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} data-cursor>
+            <div className="gallery-art"><div className="gallery-orbit"/><div className="gallery-emblem"><Icon size={76} strokeWidth={1.05}/></div><span className="gallery-index">{m.id} / 30</span><span className="gallery-spark">✳</span></div>
+            <div className="gallery-info"><small>{m.type}</small><b>{m.name}</b><span>{m.detail}</span><i>{active === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i></div>
+          </button>; })}
+        </div>
       </div>
       <div className="gallery-description" key={selected.id}><span>SELECTED / {selected.id}</span><p>{selected.copy}</p><b>{selected.stat}</b></div>
       <div className="module-foot"><span>MORE MODULES. MORE POSSIBILITIES.</span><span>THE RIGHT TOOLS, NOTHING EXTRA.</span></div>
@@ -232,11 +245,12 @@ export default function HomePage() {
       <div className="studio-heading"><h2 className="reveal">THE WHOLE<br/><i>PICTURE.</i></h2><p className="reveal">Bring every moving part into focus. Configure your setup, keep an eye on what matters and make changes without getting buried in complexity.</p></div>
       <div className="control-window reveal">
         <div className="window-bar"><span><i/><i/><i/></span><b>BA / CONTROL SURFACE</b><small>● SYSTEM PREVIEW</small></div>
-        <div className="window-content"><aside><b><Bot size={18}/> WORKSPACE</b><small>OVERVIEW</small><span className="current">◈ Dashboard</span><span>▧ Modules</span><span>⌘ Activity</span><span>⚙ Settings</span><div className="workspace-status"><i/> YOUR COMMUNITY<br/><small>CONNECTED</small></div></aside><div className="window-main"><small>YOUR SPACE / AT A GLANCE</small><h3>Everything in its place.</h3><p>A snapshot of your community toolkit.</p><div className="metrics"><div><small>BOT STATUS</small><b>● ONLINE</b><span>Running smoothly</span></div><div><small>ACTIVE MODULES</small><b>04 <i>/ 22+</i></b><span>Configured for you</span></div><div><small>UPTIME</small><b>99.9%</b><span>Last 30 days</span></div></div><div className="activity"><b>RECENT ACTIVITY</b><p><i>09:41</i> <strong>MODULE</strong> Moderation is ready</p><p><i>09:38</i> <strong>UPDATE</strong> Workspace preferences saved</p><p><i>09:32</i> <strong>STATUS</strong> Connection established</p></div></div></div>
+        <div className="window-content"><aside><b><Bot size={18}/> WORKSPACE</b><small>OVERVIEW</small><span className="current">◈ Dashboard</span><span>▧ Modules</span><span>⌘ Activity</span><span>⚙ Settings</span><div className="workspace-status"><i/> YOUR COMMUNITY<br/><small>CONNECTED</small></div></aside><div className="window-main"><small>YOUR SPACE / AT A GLANCE</small><h3>Everything in its place.</h3><p>A snapshot of your community toolkit.</p><div className="metrics"><div><small>BOT STATUS</small><b>● ONLINE</b><span>Running smoothly</span></div><div><small>ACTIVE MODULES</small><b>04 <i>/ 30</i></b><span>Configured for you</span></div><div><small>UPTIME</small><b>99.9%</b><span>Last 30 days</span></div></div><div className="activity"><b>RECENT ACTIVITY</b><p><i>09:41</i> <strong>MODULE</strong> Moderation is ready</p><p><i>09:38</i> <strong>UPDATE</strong> Workspace preferences saved</p><p><i>09:32</i> <strong>STATUS</strong> Connection established</p></div></div></div>
       </div>
     </section>
 
     <section className="closing section-pad" id="start"><div className="section-top reveal"><span>04 / YOUR NEXT MOVE</span><span>MAKE IT YOURS</span></div><div className="closing-layout"><h2 className="reveal">START WITH<br/><i>WHAT MATTERS.</i></h2><div className="closing-copy reveal"><Sparkles size={24}/><p>Build a space that feels like yours. Begin with the essentials and let it grow from there.</p><a href="https://buildbots.net" className="closing-button" data-cursor>ENTER BUILD A BOT <ArrowUpRight/></a></div></div><div className="closing-foot"><span>BUILD A BOT®</span><span>TOOLS FOR THE COMMUNITIES YOU CREATE.</span><span>© 2026</span></div></section>
-    <ThemeCustomizer/>\n    <footer className="footer"><a href="#top" className="brand"><span className="brand-symbol"><Bot size={18}/></span><span>BUILD A BOT<span className="acid">.</span></span></a><span>MADE FOR THE PEOPLE BEHIND THE SERVER.</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <ThemeCustomizer/>
+    <footer className="footer"><a href="#top" className="brand"><span className="brand-symbol"><Bot size={18}/></span><span>BUILD A BOT<span className="acid">.</span></span></a><span>MADE FOR THE PEOPLE BEHIND THE SERVER.</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>;
 }
