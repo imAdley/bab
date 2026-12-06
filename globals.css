@@ -96,3 +96,22 @@
 :root[data-theme="light"] .mode-switch button,:root[data-theme="light"] .accent-swatch{background:#e5dfef;color:#302940;border-color:rgba(35,24,54,.14)}
 @media(max-width:900px){.gallery-card{flex-basis:190px;min-height:465px}.gallery-card.active{flex-basis:220px}.gallery-art{min-height:285px}}
 @media(max-width:720px){.module-gallery{margin-right:-6%;padding-right:6%;gap:9px}.gallery-card{flex-basis:72vw;min-height:455px}.gallery-card.active{flex-basis:78vw}.gallery-art{min-height:285px}.gallery-description{align-items:flex-start;flex-wrap:wrap;gap:9px}.gallery-description p{flex-basis:100%;order:3}.theme-customizer{right:14px;bottom:14px}.theme-trigger{width:48px;height:48px}}
+
+/* Thirty-module horizontal carousel */
+.module-gallery-wrap{position:relative}
+.module-gallery-controls{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;color:#9690a5;font:8px var(--mono);letter-spacing:.13em}
+.module-gallery-controls>div{display:flex;gap:7px}
+.module-gallery-controls button{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.45);background:transparent;color:var(--accent);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.module-gallery-controls button:hover{background:var(--accent);color:#171321;transform:translateY(-2px)}
+.gallery-left-arrow{transform:rotate(135deg)}
+.module-gallery{display:flex;gap:12px;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:10px 4px 24px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--accent) rgba(255,255,255,.07);-webkit-overflow-scrolling:touch}
+.gallery-card{flex:0 0 clamp(205px,20vw,255px);min-width:0;min-height:510px;scroll-snap-align:center}
+.gallery-card.active{flex-basis:clamp(225px,22vw,280px)}
+.gallery-art{height:65%;min-height:320px}
+@media(max-width:720px){
+  .module-gallery{margin-right:-6%;padding-right:6%;gap:9px}
+  .gallery-card{flex:0 0 76vw;min-height:455px}
+  .gallery-card.active{flex-basis:82vw}
+  .gallery-art{min-height:285px}
+  .module-gallery-controls{padding-right:6%}
+}
