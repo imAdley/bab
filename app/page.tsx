@@ -86,6 +86,79 @@ function ShatterField() {
   return <canvas ref={canvas} className="shatter-canvas" aria-hidden="true"/>;
 }
 
+function ThemeCustomizer() {
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"dark" | "light">("dark");
+  const [accent, setAccent] = useState("purple");
+
+  const colours = [
+    ["purple", "#9b7bff"],
+    ["blue", "#59a9ff"],
+    ["cyan", "#55dce0"],
+    ["green", "#8edb78"],
+    ["lime", "#c9ed69"],
+    ["orange", "#ff9b5e"],
+    ["pink", "#f18ac5"],
+    ["red", "#f07878"],
+  ];
+
+  useEffect(() => {
+    const savedMode = localStorage.getItem("bab-theme-mode");
+    const savedAccent = localStorage.getItem("bab-theme-accent");
+    if (savedMode === "light" || savedMode === "dark") setMode(savedMode);
+    if (colours.some(([name]) => name === savedAccent)) {
+      setAccent(savedAccent!);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = mode;
+    document.documentElement.dataset.accent = accent;
+    localStorage.setItem("bab-theme-mode", mode);
+    localStorage.setItem("bab-theme-accent", accent);
+  }, [mode, accent]);
+
+  return (
+    <div className="theme-customizer">
+      {open && (
+        <div className="theme-panel">
+          <div className="theme-panel-head">
+            <div><b>APPEARANCE</b><small>MAKE IT YOURS</small></div>
+            <button onClick={() => setOpen(false)}><X size={16}/></button>
+          </div>
+          <div className="theme-option-label">DISPLAY MODE</div>
+          <div className="mode-switch">
+            <button className={mode === "dark" ? "chosen" : ""} onClick={() => setMode("dark")}>DARK</button>
+            <button className={mode === "light" ? "chosen" : ""} onClick={() => setMode("light")}>LIGHT</button>
+          </div>
+          <div className="theme-option-label">ACCENT COLOUR</div>
+          <div className="accent-grid">
+            {colours.map(([name, color]) => (
+              <button
+                key={name}
+                aria-label={`Use ${name}`}
+                className={accent === name ? "accent-swatch active" : "accent-swatch"}
+                style={{ "--swatch": color } as React.CSSProperties}
+                onClick={() => setAccent(name)}
+              >
+                <span/>
+              </button>
+            ))}
+          </div>
+          <small className="theme-note">Saved on this device.</small>
+        </div>
+      )}
+      <button
+        className="theme-trigger"
+        onClick={() => setOpen(!open)}
+        aria-label="Appearance customizer"
+      >
+        <Paintbrush size={20}/>
+      </button>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
