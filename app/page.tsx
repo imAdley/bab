@@ -193,7 +193,7 @@ function FeatureShowcase() {
             {tab === "appearance" && <div className="preview-profile"><div className="preview-avatar"><Bot/></div><div><b>Bot Name</b><small>Current Discord profile</small></div></div>}
             {tab === "functions" && <div className="preview-rule"><b>New rule</b><span>Rule name　 Welcome joiners</span><span>Trigger　 Member joins</span><span>Actions　 + Add action</span></div>}
             {tab === "messages" && <div className="preview-embed"><b>Bot Name <small>APP</small></b><div>Embed　 Module message<div className="preview-input">Footer text (e.g. discord.gg/your-server)</div></div></div>}
-            <div className="preview-rows">{selected.rows.map((row, i) => <div className="preview-row" key={row[0]}><div><b>{row[0]}</b><small>{row[1]}</small></div>{tab === "modules" ? <i className={row[2] ? "toggle on" : "toggle"}/> : tab === "team" ? <i className={row[2] ? "check on" : "check"}/> : tab === "console" ? <em>INFO</em> : <i className="row-chevron">↗</i>}</div>)}</div>
+            <div className="preview-rows">{selected.rows.map((row, i) => <div className="preview-row" key={`${String(row[0])}-${i}`}><div><b>{row[0]}</b><small>{row[1]}</small></div>{tab === "modules" ? <i className={row[2] ? "toggle on" : "toggle"}/> : tab === "team" ? <i className={row[2] ? "check on" : "check"}/> : tab === "console" ? <em>INFO</em> : <i className="row-chevron">↗</i>}</div>)}</div>
             <div className="preview-foot"><span>● CONNECTED</span><span>CHANGES SAVED AUTOMATICALLY</span></div>
           </div>
         </div>
