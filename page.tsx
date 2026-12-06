@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Award, Blocks, Bot, Briefcase, BarChart3, ChevronRight, Coins, Crosshair, Gamepad2, Gauge, Gift, Globe, Headphones, Heart, Languages, Megaphone, Menu, MessageSquare, Music2, Palette, Paintbrush, Pickaxe, Server, Share2, Shield, ShoppingBag, Sparkles, ThumbsUp, Trophy, UserPlus, UserRound, Users, Wrench, X, Zap
 } from "lucide-react";
