@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Bot, ChevronRight,
-  Command, Gauge, Headphones, Menu, MessageSquare, Music2, Shield,
+  Command, Gauge, Headphones, Menu, MessageSquare, Music2, Paintbrush, Shield,
   Sparkles, X, Zap, Layers3
 } from "lucide-react";
 
@@ -143,16 +143,13 @@ export default function HomePage() {
     <section className="modules-section section-pad" id="modules">
       <div className="section-top reveal"><span>02 / THE MODULES</span><span>SELECT A LAYER TO EXPLORE</span></div>
       <div className="modules-heading"><h2 className="reveal">PICK YOUR<br/><i>BUILDING BLOCKS.</i></h2><p className="reveal">A flexible toolkit for the spaces you bring to life. Choose the parts that fit, leave the rest behind.</p></div>
-      <div className="module-explorer">
-        <div className="module-list">{modules.map((m, i) => <button key={m.id} className={active === i ? "module-tab selected" : "module-tab"} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} data-cursor><span>{m.id}</span><b>{m.name}</b><small>{m.type}</small><ChevronRight size={17}/></button>)}</div>
-        <div className={`module-detail tone-${selected.tone}`} key={selected.id}>
-          <div className="detail-meta"><span>BUILD A BOT / MODULE {selected.id}</span><span>{selected.stat}</span></div>
-          <div className="detail-icon"><ActiveIcon size={44} strokeWidth={1.15}/></div>
-          <h3>{selected.name}</h3><p>{selected.copy}</p>
-          <div className="detail-capabilities"><small>CAPABILITIES</small><b>{selected.detail}</b></div>
-          <div className="detail-bottom"><span>MODULE LIBRARY / {selected.id} OF 06</span><ArrowUpRight size={19}/></div>
-        </div>
+      <div className="module-gallery" role="list" aria-label="Explore modules">
+        {modules.map((m, i) => { const Icon = m.icon; return <button role="listitem" key={m.id} className={active === i ? `gallery-card active tone-${m.tone}` : `gallery-card tone-${m.tone}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} data-cursor>
+          <div className="gallery-art"><div className="gallery-orbit"/><div className="gallery-emblem"><Icon size={76} strokeWidth={1.05}/></div><span className="gallery-index">{m.id} / 06</span><span className="gallery-spark">✳</span></div>
+          <div className="gallery-info"><small>{m.type}</small><b>{m.name}</b><span>{m.detail}</span><i>{active === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i></div>
+        </button>; })}
       </div>
+      <div className="gallery-description" key={selected.id}><span>SELECTED / {selected.id}</span><p>{selected.copy}</p><b>{selected.stat}</b></div>
       <div className="module-foot"><span>MORE MODULES. MORE POSSIBILITIES.</span><span>THE RIGHT TOOLS, NOTHING EXTRA.</span></div>
     </section>
 
@@ -167,6 +164,6 @@ export default function HomePage() {
     </section>
 
     <section className="closing section-pad" id="start"><div className="section-top reveal"><span>04 / YOUR NEXT MOVE</span><span>MAKE IT YOURS</span></div><div className="closing-layout"><h2 className="reveal">START WITH<br/><i>WHAT MATTERS.</i></h2><div className="closing-copy reveal"><Sparkles size={24}/><p>Build a space that feels like yours. Begin with the essentials and let it grow from there.</p><a href="https://buildbots.net" className="closing-button" data-cursor>ENTER BUILD A BOT <ArrowUpRight/></a></div></div><div className="closing-foot"><span>BUILD A BOT®</span><span>TOOLS FOR THE COMMUNITIES YOU CREATE.</span><span>© 2026</span></div></section>
-    <footer className="footer"><a href="#top" className="brand"><span className="brand-symbol"><Bot size={18}/></span><span>BUILD A BOT<span className="acid">.</span></span></a><span>MADE FOR THE PEOPLE BEHIND THE SERVER.</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <ThemeCustomizer/>\n    <footer className="footer"><a href="#top" className="brand"><span className="brand-symbol"><Bot size={18}/></span><span>BUILD A BOT<span className="acid">.</span></span></a><span>MADE FOR THE PEOPLE BEHIND THE SERVER.</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>;
 }
