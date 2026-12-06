@@ -40,29 +40,27 @@ const modules = [
 ];
 
 function Cursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
+  const pulse = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = 0;
     const move = (e: MouseEvent) => {
-      x = e.clientX; y = e.clientY;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px,${y}px,0)`;
-    };
-    const tick = () => {
-      rx += (x - rx) * .16; ry += (y - ry) * .16;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      raf = requestAnimationFrame(tick);
+      if (pulse.current) {
+        pulse.current.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+        pulse.current.classList.add("cursor-visible");
+      }
     };
     const hover = (e: Event) => {
       const target = e.target as HTMLElement;
       document.body.classList.toggle("cursor-hover", !!target.closest("a,button,[data-cursor]"));
     };
-    addEventListener("mousemove", move); addEventListener("mouseover", hover);
-    raf = requestAnimationFrame(tick);
-    return () => { removeEventListener("mousemove", move); removeEventListener("mouseover", hover); cancelAnimationFrame(raf); };
+    addEventListener("mousemove", move);
+    addEventListener("mouseover", hover);
+    return () => {
+      removeEventListener("mousemove", move);
+      removeEventListener("mouseover", hover);
+    };
   }, []);
-  return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}/></>;
+  return <div className="cursor-pulse" ref={pulse} aria-hidden="true"><span/><i/><b/></div>;
 }
 
 function ShatterField() {
@@ -70,6 +68,7 @@ function ShatterField() {
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext("2d");
     if (!el || !ctx) return;
+    const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#9b7bff";
     const fragments = Array.from({ length: 110 }, (_, i) => ({
       x: Math.random(), y: Math.random(), size: 12 + Math.random() * 70,
       angle: Math.random() * Math.PI * 2, drift: (Math.random() - .5) * 2.6,
@@ -95,7 +94,7 @@ function ShatterField() {
         const dy = (py - innerHeight * .5) * t * .72 + Math.sin(f.angle) * f.size * t + t * t * 120;
         ctx.save(); ctx.translate(px + dx, py + dy); ctx.rotate(f.angle + f.drift * t);
         ctx.globalAlpha = (1 - t) * .8;
-        ctx.fillStyle = ["#c9f36d", "#e7eadf", "#77836a", "#9a88d8"][f.tint];
+        ctx.fillStyle = f.tint === 0 ? accentColor() : ["", "rgba(255,255,255,.82)", "rgba(150,145,165,.65)", "rgba(190,175,220,.72)"][f.tint];
         ctx.beginPath(); ctx.moveTo(-f.size * .55, -f.size * .3);
         ctx.lineTo(f.size * .6, -f.size * .12); ctx.lineTo(-f.size * .05, f.size * .7);
         ctx.closePath(); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.24)"; ctx.lineWidth = .7; ctx.stroke();
@@ -246,7 +245,7 @@ export default function HomePage() {
       <div className="studio-heading"><h2 className="reveal">THE WHOLE<br/><i>PICTURE.</i></h2><p className="reveal">Bring every moving part into focus. Configure your setup, keep an eye on what matters and make changes without getting buried in complexity.</p></div>
       <div className="control-window reveal">
         <div className="window-bar"><span><i/><i/><i/></span><b>BA / CONTROL SURFACE</b><small>● SYSTEM PREVIEW</small></div>
-        <div className="window-content"><aside><b><Bot size={18}/> WORKSPACE</b><small>OVERVIEW</small><span className="current">◈ Dashboard</span><span>▧ Modules</span><span>⌘ Activity</span><span>⚙ Settings</span><div className="workspace-status"><i/> YOUR COMMUNITY<br/><small>CONNECTED</small></div></aside><div className="window-main"><small>YOUR SPACE / AT A GLANCE</small><h3>Everything in its place.</h3><p>A snapshot of your community toolkit.</p><div className="metrics"><div><small>BOT STATUS</small><b>● ONLINE</b><span>Running smoothly</span></div><div><small>ACTIVE MODULES</small><b>04 <i>/ 22+</i></b><span>Configured for you</span></div><div><small>UPTIME</small><b>99.9%</b><span>Last 30 days</span></div></div><div className="activity"><b>RECENT ACTIVITY</b><p><i>09:41</i> <strong>MODULE</strong> Moderation is ready</p><p><i>09:38</i> <strong>UPDATE</strong> Workspace preferences saved</p><p><i>09:32</i> <strong>STATUS</strong> Connection established</p></div></div></div>
+        <div className="window-content"><aside><b><Bot size={18}/> WORKSPACE</b><small>OVERVIEW</small><span className="current">◈ Dashboard</span><span>▧ Modules</span><span>⌘ Activity</span><span>⚙ Settings</span><div className="workspace-status"><i/> YOUR COMMUNITY<br/><small>CONNECTED</small></div></aside><div className="window-main"><small>YOUR SPACE / AT A GLANCE</small><h3>Everything in its place.</h3><p>A snapshot of your community toolkit.</p><div className="metrics"><div><small>BOT STATUS</small><b>● ONLINE</b><span>Running smoothly</span></div><div><small>ACTIVE MODULES</small><b>04 <i>/ 30</i></b><span>Configured for you</span></div><div><small>UPTIME</small><b>99.9%</b><span>Last 30 days</span></div></div><div className="activity"><b>RECENT ACTIVITY</b><p><i>09:41</i> <strong>MODULE</strong> Moderation is ready</p><p><i>09:38</i> <strong>UPDATE</strong> Workspace preferences saved</p><p><i>09:32</i> <strong>STATUS</strong> Connection established</p></div></div></div>
       </div>
     </section>
 
