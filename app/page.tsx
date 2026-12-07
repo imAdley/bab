@@ -213,7 +213,60 @@ function PublishingSection() {
   </section>;
 }
 
-export default function HomePage() {
+export default 
+function PricingSection() {
+  const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+  const plans = [
+    { name: "PREMIUM", monthly: 4.99, official: "3", bots: "1", modules: "5", support: "Priority Support", full: false },
+    { name: "SUPREME", monthly: 9.99, official: "5", bots: "2", modules: "10", support: "Priority Support", full: true, featured: true },
+    { name: "ENTERPRISE", monthly: 19.99, official: "10", bots: "3", modules: "20", support: "Enterprise Support", full: true },
+  ];
+  const annualPrice = (price: number) => (price * 12 * 0.8).toFixed(2);
+  const addons = [
+    ["UNLIMITED MODULES", "$4.99", "ONE TIME"],
+    ["3 SERVER INVITES", "$4.99", "ONE TIME"],
+    ["10 DISCORD BOTS", "$4.99", "ONE TIME"],
+  ];
+  return <section className="pricing-section section-pad" id="pricing">
+    <div className="section-top reveal"><span>01 / SIMPLE PRICING</span><span>ROOM TO BUILD. PLANS THAT SCALE.</span></div>
+    <div className="pricing-heading reveal">
+      <div><span className="pricing-kicker">CHOOSE YOUR BUILD</span><h2>THE RIGHT PLAN.<br/><i>YOUR KIND OF SCALE.</i></h2></div>
+      <p>Start with the essentials, then unlock more bots, modules and support as your community grows.</p>
+    </div>
+    <div className="billing-switch-wrap">
+      <span className={billing === "monthly" ? "billing-label active" : "billing-label"}>MONTHLY</span>
+      <button className={"billing-switch " + (billing === "annual" ? "annual" : "")} type="button" role="switch" aria-checked={billing === "annual"} aria-label="Switch between monthly and annual billing" onClick={() => setBilling(billing === "monthly" ? "annual" : "monthly")}><span/></button>
+      <span className={billing === "annual" ? "billing-label active" : "billing-label"}>ANNUAL</span>
+      <em>SAVE 20%</em>
+    </div>
+    <div className="pricing-grid">
+      {plans.map(plan => <article className={"price-card reveal " + (plan.featured ? "featured" : "")} key={plan.name}>
+        {plan.featured && <span className="price-popular">MOST POPULAR</span>}
+        <span className="price-plan">{plan.name} PLAN</span>
+        <div className="price-amount"><strong>${billing === "monthly" ? plan.monthly.toFixed(2) : annualPrice(plan.monthly)}</strong><span>/{billing === "monthly" ? "month" : "year"}</span></div>
+        {billing === "annual" && <small className="price-billed">Billed annually · 20% saving</small>}
+        <div className="price-divider"/>
+        <ul>
+          <li>Includes {plan.official} Official Modules</li>
+          <li>{plan.support}</li>
+          <li>Fully Hosted</li>
+          <li>Branding Removal</li>
+          <li>Host up to {plan.bots} Discord Bot{plan.bots === "1" ? "" : "s"}</li>
+          <li>Install up to {plan.modules} Modules</li>
+          <li>Invites to 1 Discord Server</li>
+          {plan.full && <li>Full Bot Access</li>}
+        </ul>
+        <a className="price-cta" href="#start">CHOOSE {plan.name} <ArrowUpRight size={15}/></a>
+      </article>)}
+    </div>
+    <div className="addons-block">
+      <div className="addons-heading"><div><span className="pricing-kicker">EXTRA FLEXIBILITY</span><h3>SUBSCRIPTION ADD-ONS</h3></div><p>One-time purchases to expand your setup whenever you need.</p></div>
+      <div className="addons-grid">{addons.map(([name, price, timing]) => <div className="addon-card" key={name}><div><b>{name}</b><small>{timing}</small></div><strong>{price}</strong></div>)}</div>
+    </div>
+  </section>;
+}
+
+function HomePage() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -307,11 +360,7 @@ export default function HomePage() {
       <div className="hero-footer"><span>SCROLL TO EXPLORE</span><span className="hero-rule"/><span>01 — 04</span></div>
     </section>
 
-    <section className="shatter-section">
-      <div className="shatter-copy"><span className="section-index">TRANSITION / 001</span><h2>BREAK THE<br/><i>EXPECTED.</i></h2><p>Not another one-size-fits-all bot.</p></div>
-      <span className="shatter-side">KEEP WHAT WORKS. LEAVE THE REST.</span>
-      <ShatterField/>
-    </section>
+    <PricingSection/>
 
     <section className="intro section-pad" id="platform">
       <div className="section-top reveal"><span>01 / THE IDEA</span><span>LESS NOISE. MORE SIGNAL.</span></div>
@@ -351,10 +400,9 @@ export default function HomePage() {
                   <img src={`/module-icons/Icons/${encodeURIComponent(m.image).replace(/%2F/g, "/")}`} alt={`${m.name} module icon`} loading="lazy" />
                 </div>
                 <span className="gallery-index">{m.id} / 30</span>
-                <span className="gallery-spark">✳</span>
               </div>
               <div className="gallery-info">
-                <small>{m.type}</small><b>{m.name}</b><span>{m.detail}</span>
+                <small>{m.type}</small><b>{m.name}</b><span className="module-card-price">{["AI", "TRANSLATION", "SOCIALS"].includes(m.name) ? "$4.99" : "FREE"}</span>
                 <i>{active === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i>
               </div>
             </button>
