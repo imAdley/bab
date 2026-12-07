@@ -213,7 +213,6 @@ function PublishingSection() {
   </section>;
 }
 
-export default 
 function PricingSection() {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
   const plans = [
@@ -266,7 +265,7 @@ function PricingSection() {
   </section>;
 }
 
-function HomePage() {
+export default function HomePage() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
