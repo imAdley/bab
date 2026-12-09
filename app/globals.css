@@ -350,3 +350,11 @@ body,.site-shell{background:var(--bg);color:var(--ink)}
 .feature-showcase .feature-copy{padding:36px 0;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:900px){.pricing-grid{grid-template-columns:1fr}.price-card{min-height:0}.pricing-heading{display:block}.pricing-heading>p{margin-top:25px}.addons-grid{grid-template-columns:1fr}.feature-showcase{padding-top:105px!important;padding-bottom:110px!important}}
 @media(max-width:720px){.pricing-section{padding-top:95px;padding-bottom:100px}.pricing-heading{margin:40px 0 25px}.billing-switch-wrap{margin:32px 0 26px}.price-card{padding:28px 22px}.addons-block{margin-top:70px}.addons-heading{display:block}.addons-heading p{margin-top:16px}.feature-showcase{padding-top:95px!important;padding-bottom:100px!important}}
+
+
+/* Auto-previewing module carousel */
+.module-gallery{scroll-behavior:auto;cursor:grab;touch-action:pan-y;user-select:none}
+.module-gallery.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.module-gallery .gallery-card{user-select:none}
+.module-gallery .gallery-card img{-webkit-user-drag:none;user-drag:none}
+@media(prefers-reduced-motion:reduce){.module-gallery{scroll-behavior:auto}}
