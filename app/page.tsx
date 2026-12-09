@@ -267,6 +267,7 @@ function PricingSection() {
 
 export default function HomePage() {
   const [active, setActive] = useState(0);
+  const [hoveredModule, setHoveredModule] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
   const galleryReady = useRef(false);
@@ -278,24 +279,51 @@ export default function HomePage() {
     if (!gallery) return;
     const frame = requestAnimationFrame(() => {
       const segment = gallery.scrollWidth / 3;
-      gallery.scrollLeft = segment;
+      const firstCard = gallery.querySelector<HTMLElement>(".gallery-card");
+      gallery.scrollLeft = segment - (gallery.clientWidth - (firstCard?.offsetWidth ?? 0)) / 2;
       galleryReady.current = true;
+      updateCenteredModule();
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Gentle autoplay preview: pause whenever the visitor is interacting with the gallery.
+  // Smooth, time-based autoplay. It keeps moving while a card is hovered;
+  // hover only controls which card receives the enlarged treatment.
   useEffect(() => {
     const gallery = galleryRef.current;
     if (!gallery || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      if (!galleryReady.current || document.hidden) return;
-      if (gallery.matches(":hover") || gallery.contains(document.activeElement)) return;
-      if (dragState.current || gallery.classList.contains("is-dragging")) return;
-      gallery.scrollLeft += 0.7;
-    }, 16);
-    return () => window.clearInterval(timer);
+    let frame = 0;
+    let previous = 0;
+    const tick = (time: number) => {
+      if (!previous) previous = time;
+      const elapsed = Math.min(time - previous, 40);
+      previous = time;
+      if (galleryReady.current && !document.hidden && !dragState.current && !gallery.classList.contains("is-dragging")) {
+        gallery.scrollLeft += elapsed * 0.035;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
+
+  const updateCenteredModule = () => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    const center = gallery.getBoundingClientRect().left + gallery.clientWidth / 2;
+    const cards = Array.from(gallery.querySelectorAll<HTMLElement>(".gallery-card"));
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearest = Number(card.dataset.moduleIndex ?? 0);
+      }
+    });
+    setActive(nearest);
+  };
 
   const handleGalleryPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -332,6 +360,7 @@ export default function HomePage() {
       gallery.scrollLeft = left - segment;
       requestAnimationFrame(() => { wrapping.current = false; });
     }
+    updateCenteredModule();
   };
   const scrollModules = (direction: number) => {
     galleryRef.current?.scrollBy({ left: direction * Math.max(260, galleryRef.current.clientWidth * 0.72), behavior: "smooth" });
@@ -344,7 +373,7 @@ export default function HomePage() {
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);
-  const selected = modules[active];
+  const selected = modules[hoveredModule ?? active];
   const ActiveIcon = selected.icon;
 
   return <main className="site-shell" id="top">
@@ -399,10 +428,13 @@ export default function HomePage() {
             <button
               role="listitem"
               key={`${copy}-${m.id}`}
-              className={active === i ? `gallery-card active tone-${m.tone}` : `gallery-card tone-${m.tone}`}
+              className={(hoveredModule ?? active) === i ? `gallery-card active tone-${m.tone}` : `gallery-card tone-${m.tone}`}
               style={{ "--module-accent": moduleAccents[m.name] } as React.CSSProperties}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
+              data-module-index={i}
+              onMouseEnter={() => setHoveredModule(i)}
+              onMouseLeave={() => setHoveredModule(null)}
+              onFocus={() => setHoveredModule(i)}
+              onBlur={() => setHoveredModule(null)}
               onClick={() => setActive(i)}
               data-cursor
             >
@@ -415,7 +447,7 @@ export default function HomePage() {
               </div>
               <div className="gallery-info">
                 <small>{m.type}</small><b>{m.name}</b><span className="module-card-price">{["AI", "TRANSLATION", "SOCIALS"].includes(m.name) ? "$4.99" : "FREE"}</span>
-                <i>{active === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i>
+                <i>{(hoveredModule ?? active) === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i>
               </div>
             </button>
           )))}
