@@ -299,7 +299,7 @@ export default function HomePage() {
       const elapsed = Math.min(time - previous, 40);
       previous = time;
       if (galleryReady.current && !document.hidden && !dragState.current && !gallery.classList.contains("is-dragging")) {
-        gallery.scrollLeft += elapsed * 0.035;
+        gallery.scrollLeft += elapsed * ((gallery.scrollWidth / 3) / 10000);
       }
       frame = requestAnimationFrame(tick);
     };
