@@ -358,3 +358,9 @@ body,.site-shell{background:var(--bg);color:var(--ink)}
 .module-gallery .gallery-card{user-select:none}
 .module-gallery .gallery-card img{-webkit-user-drag:none;user-drag:none}
 @media(prefers-reduced-motion:reduce){.module-gallery{scroll-behavior:auto}}
+
+
+/* Reliable continuous preview; active card follows the rail centre unless hovered. */
+.module-gallery { scroll-snap-type: none !important; scroll-behavior: auto !important; }
+.gallery-card { opacity: .62; transform: scale(.94); transition: opacity .3s ease, transform .3s ease, flex-basis .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.gallery-card.active { opacity: 1; transform: scale(1.035); }
