@@ -175,7 +175,6 @@ function FeatureShowcase() {
   const [tab, setTab] = useState("modules");
   const selected = featureTabs.find(item => item.id === tab) ?? featureTabs[0];
   return <section className="feature-showcase section-pad" id="features">
-    <div className="section-top reveal"><span>04 / THE CONTROL ROOM</span><span>BUILT TO STAY CLEAR</span></div>
     <div className="feature-heading"><h2 className="reveal">A BETTER WAY<br/><i>TO BUILD.</i></h2><p className="reveal">The tools behind your bot, brought together in one considered space. Explore the parts of the control room.</p></div>
     <div className="feature-tabs" role="tablist" aria-label="Control room features">
       {featureTabs.map(item => <button key={item.id} role="tab" aria-selected={tab === item.id} className={tab === item.id ? "feature-tab selected" : "feature-tab"} onClick={() => setTab(item.id)}>{item.label}</button>)}
@@ -204,12 +203,35 @@ function FeatureShowcase() {
 
 function PublishingSection() {
   return <section className="publishing-section section-pad" id="publishing">
-    <div className="section-top reveal"><span>05 / THE ECOSYSTEM</span><span>MADE BY THE COMMUNITY</span></div>
-    <div className="publishing-layout">
-      <div><span className="publisher-tag"><Sparkles size={14}/> BUILD BEYOND THE BUILT-IN</span><h2 className="reveal">HAVE AN IDEA?<br/><i>MAKE IT A MODULE.</i></h2></div>
-      <div className="publishing-copy reveal"><p className="publisher-lead">Turn what you know into something the whole community can use.</p><p>Become a Build a Bot Publisher. Create your own modules, shape the experience, and publish your work to the marketplace for server owners to discover and deploy.</p><a className="publisher-link" href="#start">BECOME A PUBLISHER <ArrowUpRight size={16}/></a></div>
+    <div className="publisher-intro">
+      <div className="publisher-copy">
+        <span className="publisher-tag"><Sparkles size={14}/> THE BUILD A BOT CREATOR PROGRAM</span>
+        <h2 className="reveal">YOUR IDEAS.<br/><i>THEIR NEXT TOOL.</i></h2>
+        <p className="publisher-lead">Build something useful. Put it in the hands of communities everywhere.</p>
+        <p className="publisher-description">Create your own modules, shape how they work, and share them with server owners through the Build a Bot marketplace.</p>
+        <a className="publisher-link" href="https://buildbots.net/dashboard">BECOME A PUBLISHER <ArrowUpRight size={16}/></a>
+      </div>
+      <div className="publisher-visual reveal" aria-label="Publisher workflow preview">
+        <div className="publisher-visual-glow"/>
+        <div className="publisher-window">
+          <div className="publisher-window-top"><span/><span/><span/><small>MODULE STUDIO</small></div>
+          <div className="publisher-window-content">
+            <div className="publisher-icon"><Blocks size={28}/></div>
+            <span className="publisher-status">READY TO PUBLISH</span>
+            <h3>Make it yours.</h3>
+            <p>One idea can become an essential part of someone's community.</p>
+            <div className="publisher-window-bottom"><span>YOUR MODULE</span><ArrowUpRight size={17}/></div>
+          </div>
+        </div>
+        <div className="publisher-orbit publisher-orbit-one"/>
+        <div className="publisher-orbit publisher-orbit-two"/>
+      </div>
     </div>
-    <div className="publisher-steps"><div><span>01</span><b>CREATE</b><small>Build a module around your idea.</small></div><div><span>02</span><b>PUBLISH</b><small>Share it with the Build a Bot community.</small></div><div><span>03</span><b>GROW</b><small>Reach servers and keep improving your work.</small></div></div>
+    <div className="publisher-steps">
+      <div><span>01</span><b>CREATE</b><small>Turn your idea into a useful module.</small></div>
+      <div><span>02</span><b>PUBLISH</b><small>Make it available in the marketplace.</small></div>
+      <div><span>03</span><b>GROW</b><small>Reach more communities with your work.</small></div>
+    </div>
   </section>;
 }
 
@@ -227,7 +249,6 @@ function PricingSection() {
     ["10 DISCORD BOTS", "$4.99", "ONE TIME"],
   ];
   return <section className="pricing-section section-pad" id="pricing">
-    <div className="section-top reveal"><span>01 / SIMPLE PRICING</span><span>ROOM TO BUILD. PLANS THAT SCALE.</span></div>
     <div className="pricing-heading reveal">
       <div><span className="pricing-kicker">CHOOSE YOUR BUILD</span><h2>THE RIGHT PLAN.<br/><i>YOUR KIND OF SCALE.</i></h2></div>
       <p>Start with the essentials, then unlock more bots, modules and support as your community grows.</p>
@@ -379,7 +400,7 @@ export default function HomePage() {
   return <main className="site-shell" id="top">
     <Cursor/>
     <header className="site-nav">
-      <a href="#top" className="brand"><span className="brand-symbol"><Bot size={19}/></span><span>BUILD A BOT<span className="acid">.</span></span></a>
+      <a href="#top" className="brand"><span className="brand-symbol"><img src="/bab-winter.gif" alt="Build a Bot logo" /></span><span>BUILD A BOT<span className="acid">.</span></span></a>
       <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
         <a href="#platform" onClick={() => setMenuOpen(false)}>PLATFORM</a>
         <a href="#modules" onClick={() => setMenuOpen(false)}>MODULES</a>
@@ -404,7 +425,6 @@ export default function HomePage() {
     <PricingSection/>
 
     <section className="intro section-pad" id="platform">
-      <div className="section-top reveal"><span>01 / THE IDEA</span><span>LESS NOISE. MORE SIGNAL.</span></div>
       <div className="intro-layout">
         <h2 className="reveal">YOUR COMMUNITY<br/>IS <i>NOT</i> A TEMPLATE.</h2>
         <div className="intro-copy reveal"><p className="intro-lead">So why should its tools be?</p><p>Start with a clean foundation. Add only what makes sense. Shape the experience around the people who make your server what it is.</p><a className="text-arrow" href="#modules">EXPLORE THE SYSTEM <ArrowUpRight size={15}/></a></div>
@@ -413,7 +433,6 @@ export default function HomePage() {
     </section>
 
     <section className="modules-section section-pad" id="modules">
-      <div className="section-top reveal"><span>02 / THE MODULES</span><span>SELECT A LAYER TO EXPLORE</span></div>
       <div className="modules-heading"><h2 className="reveal">PICK YOUR<br/><i>BUILDING BLOCKS.</i></h2><p className="reveal">A flexible toolkit for the spaces you bring to life. Choose the parts that fit, leave the rest behind.</p></div>
       <div className="module-gallery-wrap">
         <div className="module-gallery-controls">
@@ -459,7 +478,6 @@ export default function HomePage() {
 
     <section className="studio-section section-pad" id="studio">
       <div className="studio-glow"/>
-      <div className="section-top reveal"><span>03 / YOUR CONTROL ROOM</span><span>ONE PLACE. YOUR PACE.</span></div>
       <div className="studio-heading"><h2 className="reveal">THE WHOLE<br/><i>PICTURE.</i></h2><p className="reveal">Bring every moving part into focus. Configure your setup, keep an eye on what matters and make changes without getting buried in complexity.</p></div>
       <div className="control-window reveal">
         <div className="window-bar"><span><i/><i/><i/></span><b>BA / CONTROL SURFACE</b><small>● SYSTEM PREVIEW</small></div>
@@ -470,8 +488,30 @@ export default function HomePage() {
     <FeatureShowcase/>
     <PublishingSection/>
 
-    <section className="closing section-pad" id="start"><div className="section-top reveal"><span>04 / YOUR NEXT MOVE</span><span>MAKE IT YOURS</span></div><div className="closing-layout"><h2 className="reveal">START WITH<br/><i>WHAT MATTERS.</i></h2><div className="closing-copy reveal"><Sparkles size={24}/><p>Build a space that feels like yours. Begin with the essentials and let it grow from there.</p><a href="https://buildbots.net" className="closing-button" data-cursor>ENTER BUILD A BOT <ArrowUpRight/></a></div></div><div className="closing-foot"><span>BUILD A BOT®</span><span>TOOLS FOR THE COMMUNITIES YOU CREATE.</span><span>© 2026</span></div></section>
+    <section className="closing section-pad" id="start"><div className="closing-layout"><h2 className="reveal">START WITH<br/><i>WHAT MATTERS.</i></h2><div className="closing-copy reveal"><Sparkles size={24}/><p>Build a space that feels like yours. Begin with the essentials and let it grow from there.</p><a href="https://buildbots.net" className="closing-button" data-cursor>ENTER BUILD A BOT <ArrowUpRight/></a></div></div><div className="closing-foot"><span>BUILD A BOT®</span><span>TOOLS FOR THE COMMUNITIES YOU CREATE.</span><span>© 2026</span></div></section>
     <ThemeCustomizer/>
-    <footer className="footer"><a href="#top" className="brand"><span className="brand-symbol"><Bot size={18}/></span><span>BUILD A BOT<span className="acid">.</span></span></a><span>MADE FOR THE PEOPLE BEHIND THE SERVER.</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand-block">
+          <a href="#top" className="brand footer-brand"><span className="brand-symbol"><img src="/bab-winter.gif" alt="Build a Bot logo" /></span><span>Build a Bot</span></a>
+          <p>Tools for the communities you create.</p>
+        </div>
+        <div className="footer-links">
+          <div><h3>Company</h3>
+            <a href="https://buildbots.net/dashboard">Dashboard</a>
+            <a href="https://buildbots.net/marketplace">Marketplace</a>
+            <a href="https://buildbots.net/pricing">Pricing</a>
+            <a href="https://discord.gg/buildbots" target="_blank" rel="noreferrer">Discord</a>
+            <a href="https://buildbots.net/docs">Documentation</a>
+          </div>
+          <div><h3>Legal</h3>
+            <a href="https://buildbots.net/legal/guidelines">Community Guidelines</a>
+            <a href="https://buildbots.net/legal/terms">Terms of Service</a>
+            <a href="https://buildbots.net/legal/privacy">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Mck Ventures Ltd</span><a href="#top">Back to top ↑</a></div>
+    </footer>
   </main>;
 }
