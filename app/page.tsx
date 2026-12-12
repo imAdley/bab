@@ -11,8 +11,8 @@ const moduleAccents: Record<string, string> = {"MODERATION": "#9b7bff", "GIVEAWA
 const modules = [
   { id: "01", name: "MODERATION", image: "Moderation.png", type: "COMMUNITY SAFETY", copy: "Keep conversations healthy with configurable safeguards and clear moderation workflows.", detail: "Auto moderation · warnings · logs · custom filters", icon: Shield, tone: "acid", stat: "ALWAYS ON" },
   { id: "02", name: "GIVEAWAYS", image: "Giveaways.png", type: "COMMUNITY REWARDS", copy: "Run community giveaways and make special moments easy to organise.", detail: "Prize entries · eligibility · winners · scheduling", icon: Gift, tone: "violet", stat: "SHARE THE LOVE" },
-  { id: "03", name: "GAMES TRACKER", image: "Games Tracker.png", type: "LIVE GAME DATA", copy: "Bring game activity and updates into the places your community already gathers.", detail: "Game stats · updates · activity tracking", icon: Gamepad2, tone: "orange", stat: "GAME ON" },
-  { id: "04", name: "INVITES TRACKER", image: "Invites.png", type: "COMMUNITY GROWTH", copy: "Understand how your community grows and recognise the people bringing others in.", detail: "Invite links · referrals · join tracking", icon: UserPlus, tone: "blue", stat: "GROW TOGETHER" },
+  { id: "03", name: "GAME TRACKER", image: "Games Tracker.png", type: "LIVE GAME DATA", copy: "Bring game activity and updates into the places your community already gathers.", detail: "Game stats · updates · activity tracking", icon: Gamepad2, tone: "orange", stat: "GAME ON" },
+  { id: "04", name: "INVITES", image: "Invites.png", type: "COMMUNITY GROWTH", copy: "Understand how your community grows and recognise the people bringing others in.", detail: "Invite links · referrals · join tracking", icon: UserPlus, tone: "blue", stat: "GROW TOGETHER" },
   { id: "05", name: "COMMISSIONS", image: "Commissions.png", type: "CREATOR WORKFLOW", copy: "Keep commission requests, progress and client conversations organised.", detail: "Requests · status updates · client workflow", icon: Briefcase, tone: "pink", stat: "WORK IN PROGRESS" },
   { id: "06", name: "ROBLOX", image: "Roblox.png", type: "GAME INTEGRATION", copy: "Connect your community to Roblox experiences, groups and game activity.", detail: "Roblox integration · group links · game data", icon: Blocks, tone: "violet", stat: "CONNECTED" },
   { id: "07", name: "HYTALE", image: "Hytale.png", type: "GAME INTEGRATION", copy: "Bring Hytale community information and activity closer to your server.", detail: "Hytale integration · community updates · links", icon: Pickaxe, tone: "green", stat: "CONNECTED" },
@@ -21,7 +21,7 @@ const modules = [
   { id: "10", name: "PTERODACTYL", image: "Pterodactyl.png", type: "SERVER MANAGEMENT", copy: "Bring game-server management signals and useful status information together.", detail: "Server status · power actions · monitoring", icon: Server, tone: "blue", stat: "SERVER ONLINE" },
   { id: "11", name: "XENFORO", image: "Xenforo.png", type: "FORUM INTEGRATION", copy: "Connect your forum community with your Discord space.", detail: "Forum activity · member links · notifications", icon: Globe, tone: "violet", stat: "BRIDGE COMMUNITIES" },
   { id: "12", name: "LEVELS", image: "Levels.png", type: "PARTICIPATION ENGINE", copy: "Reward the people who make your community worth returning to.", detail: "XP rules · ranks · rewards · leaderboards", icon: Gauge, tone: "acid", stat: "MEMBER XP" },
-  { id: "13", name: "FORTNITE INTEGRATION", image: "Fortnite.png", type: "GAME INTEGRATION", copy: "Bring Fortnite-related player and community information into your server.", detail: "Player lookups · stats · game updates", icon: Crosshair, tone: "orange", stat: "DROP IN" },
+  { id: "13", name: "FORTNITE", image: "Fortnite.png", type: "GAME INTEGRATION", copy: "Bring Fortnite-related player and community information into your server.", detail: "Player lookups · stats · game updates", icon: Crosshair, tone: "orange", stat: "DROP IN" },
   { id: "14", name: "ACHIEVEMENTS", image: "Achievements.png", type: "MILESTONE SYSTEM", copy: "Celebrate milestones and give members goals worth reaching.", detail: "Milestones · badges · unlocks · rewards", icon: Award, tone: "pink", stat: "EARN YOURS" },
   { id: "15", name: "AI", image: "AI.png", type: "INTELLIGENT TOOLS", copy: "Add helpful AI-powered experiences to your community workflows.", detail: "AI assistance · prompts · smart responses", icon: Sparkles, tone: "violet", stat: "THINK DIFFERENT" },
   { id: "16", name: "SUPPORT", image: "Support.png", type: "TEAM WORKFLOW", copy: "Turn requests into conversations your team can follow from start to finish.", detail: "Tickets · private threads · handoff · transcripts", icon: Headphones, tone: "blue", stat: "IN GOOD HANDS" },
@@ -164,15 +164,26 @@ function ThemeCustomizer() {
 
 const featureTabs = [
   { id: "modules", label: "MODULE SELECTOR", eyebrow: "01 / MODULES", title: "Only the tools you need.", copy: "Switch capabilities on or off, see what each module includes and shape your bot around your server.", rows: [["Finance", "Manage your finances", true], ["Invites", "Track invites and rewards", true], ["Support", "Create and manage tickets", true], ["Giveaways", "Create community giveaways", false], ["Moderation", "Keep your server safe", false]] },
-  { id: "console", label: "LIVE CONSOLE", eyebrow: "02 / CONSOLE", title: "See what is happening.", copy: "Follow structured activity, inspect live logs and run commands from one clear workspace.", rows: [["3:55:09 PM", "INFO  modules/utilities/reminder registered", true], ["3:55:09 PM", "INFO  modules/utilities/serverinfo registered", true], ["3:55:10 PM", "INFO  Commands registered successfully", true], ["3:55:10 PM", "INFO  config-api listening", true]] },
-  { id: "team", label: "TEAM ACCESS", eyebrow: "03 / TEAM", title: "Share the work, not the keys.", copy: "Give trusted roles access to the areas they need, while ownership and sensitive settings stay yours.", rows: [["Modules", "Turn modules on and off", true], ["Configure", "Per-server settings and saved replies", true], ["Console", "Live logs and console view", false], ["Appearance", "Status, branding and profile look", true]] },
+  { id: "console", label: "LIVE CONSOLE", eyebrow: "02 / CONSOLE", title: "See what is happening.", copy: "Monitor activity and use the power controls to start, restart, stop or invite your bot.", rows: [["3:55:09 PM", "INFO  modules/utilities/reminder registered", true], ["3:55:09 PM", "INFO  modules/utilities/serverinfo registered", true], ["3:55:10 PM", "INFO  Commands registered successfully", true], ["3:55:10 PM", "INFO  config-api listening", true]] },
+  { id: "team", label: "TEAM ACCESS", eyebrow: "03 / TEAM", title: "Share the work, not the keys.", copy: "Choose a server and role to preview the access your team receives.", rows: [["Modules", "Turn modules on and off", true], ["Configure", "Per-server settings and saved replies", true], ["Console", "Live logs and console view", false], ["Appearance", "Status, branding and profile look", true]] },
   { id: "functions", label: "FUNCTIONS", eyebrow: "04 / FUNCTIONS", title: "Automate the everyday.", copy: "Create rules around the events that matter, then connect triggers to useful actions.", rows: [["Welcome joiners", "Trigger: Member joins", true], ["Role updates", "Trigger: Member role changes", true], ["Ticket follow-up", "Trigger: Ticket closes", false]] },
-  { id: "appearance", label: "APPEARANCE", eyebrow: "05 / APPEARANCE", title: "Make it feel like your bot.", copy: "Set the profile name and avatar members see on Discord, with changes applied straight away.", rows: [["Bot name", "Bot Name", true], ["Avatar", "Upload PNG, JPEG, GIF or WebP", true]] },
-  { id: "messages", label: "MESSAGE EDITOR", eyebrow: "06 / MESSAGES", title: "Make every message sound right.", copy: "Edit templates, preview embeds and manage wording across your modules without editing code.", rows: [["Footer", "Shared message footer", true], ["Packages & invoices", "5 templates", true], ["Auctions", "3 templates", true]] },
+  { id: "appearance", label: "APPEARANCE", eyebrow: "05 / APPEARANCE", title: "Make it feel like your bot.", copy: "Customise the bot profile, upload its picture and banner, and manage rotating activity statuses.", rows: [["Bot name", "Bot Name", true], ["Avatar", "Upload PNG, JPEG, GIF or WebP", true]] },
+  { id: "messages", label: "MESSAGE EDITOR", eyebrow: "06 / MESSAGES", title: "Make every message sound right.", copy: "Choose how each message is delivered, then import or export your message collection.", rows: [["Footer", "Shared message footer", true], ["Packages & invoices", "5 templates", true], ["Auctions", "3 templates", true]] },
 ];
 
 function FeatureShowcase() {
   const [tab, setTab] = useState("modules");
+  const [botPower, setBotPower] = useState("ONLINE");
+  const [server, setServer] = useState("Main Community");
+  const [role, setRole] = useState("Administrator");
+  const [profileName, setProfileName] = useState("Build a Bot");
+  const [profileDescription, setProfileDescription] = useState("Your community, powered your way.");
+  const [activityEnabled, setActivityEnabled] = useState(true);
+  const [activityIndex, setActivityIndex] = useState(0);
+  const [avatarName, setAvatarName] = useState("No image selected");
+  const [bannerName, setBannerName] = useState("No image selected");
+  const [messageMode, setMessageMode] = useState<Record<string, string>>({Welcome:"Embed", Goodbye:"Embed", Announcement:"Components", Ticket:"External"});
+  const activities = ["Watching over the community", "Playing community games", "Listening to members"];
   const selected = featureTabs.find(item => item.id === tab) ?? featureTabs[0];
   return <section className="feature-showcase section-pad" id="features">
     <div className="feature-heading"><h2 className="reveal">A BETTER WAY<br/><i>TO BUILD.</i></h2><p className="reveal">The tools behind your bot, brought together in one considered space. Explore the parts of the control room.</p></div>
@@ -189,10 +200,23 @@ function FeatureShowcase() {
         <div className="preview-body">
           <aside className="preview-sidebar"><b><Bot size={16}/> WORKSPACE</b><span>Overview</span><span className={tab === "modules" ? "on" : ""}>Modules</span><span className={tab === "console" ? "on" : ""}>Console</span><span className={tab === "team" ? "on" : ""}>Team</span><span className={tab === "appearance" ? "on" : ""}>Appearance</span></aside>
           <div className="preview-main"><div className="preview-kicker">{selected.eyebrow}</div><h4>{selected.label === "MODULE SELECTOR" ? "Your modules" : selected.label === "LIVE CONSOLE" ? "Recent activity" : selected.label === "TEAM ACCESS" ? "Team access" : selected.label === "FUNCTIONS" ? "Rules" : selected.label === "APPEARANCE" ? "Bot profile" : "Message templates"}</h4>
-            {tab === "appearance" && <div className="preview-profile"><div className="preview-avatar"><Bot/></div><div><b>Bot Name</b><small>Current Discord profile</small></div></div>}
+            {tab === "console" && <div className="console-controls">
+              <div className="console-status-line"><span className={botPower === "ONLINE" ? "status-dot online" : "status-dot"}/><b>BOT {botPower}</b><small>Demo controls</small></div>
+              <div className="power-actions"><button onClick={() => setBotPower("ONLINE")}>START</button><button onClick={() => setBotPower("RESTARTING")}>RESTART</button><button onClick={() => setBotPower("OFFLINE")}>STOP</button><a href="https://discord.com/oauth2/authorize" target="_blank" rel="noreferrer">INVITE BOT <ArrowUpRight size={12}/></a></div>
+            </div>}
+            {tab === "team" && <div className="team-selectors"><label>SERVER SELECTION<select value={server} onChange={e => setServer(e.target.value)}><option>Main Community</option><option>Gaming Community</option><option>Creator Hub</option></select></label><label>ROLE SELECTION<select value={role} onChange={e => setRole(e.target.value)}><option>Administrator</option><option>Moderator</option><option>Support Team</option><option>Community Manager</option></select></label></div>}
+            {tab === "appearance" && <div className="appearance-editor">
+              <div className="profile-upload-row"><label>PROFILE PICTURE<input type="file" accept="image/*" onChange={e => setAvatarName(e.target.files?.[0]?.name || "No image selected")}/><small>{avatarName}</small></label><label>PROFILE BANNER<input type="file" accept="image/*" onChange={e => setBannerName(e.target.files?.[0]?.name || "No image selected")}/><small>{bannerName}</small></label></div>
+              <label>PROFILE NAME<input value={profileName} onChange={e => setProfileName(e.target.value)} /></label>
+              <label>PROFILE DESCRIPTION<textarea value={profileDescription} onChange={e => setProfileDescription(e.target.value)} rows={2}/></label>
+              <div className="activity-editor"><div><b>AUTOMATED ACTIVITY</b><small>{activityEnabled ? activities[activityIndex] : "Activity status is disabled"}</small></div><label className="activity-toggle"><input type="checkbox" checked={activityEnabled} onChange={e => setActivityEnabled(e.target.checked)}/> ON</label><button disabled={!activityEnabled} onClick={() => setActivityIndex((activityIndex + 1) % activities.length)}>ROTATE STATUS ↻</button></div>
+            </div>}
+            {tab === "messages" && <div className="message-editor-options">
+              {["Welcome", "Goodbye", "Announcement", "Ticket"].map(name => <div className="message-option" key={name}><b>{name} message</b><div>{["Embed", "Components", "External"].map(mode => <button key={mode} className={messageMode[name] === mode ? "chosen" : ""} onClick={() => setMessageMode(prev => ({...prev, [name]:mode}))}>{mode}</button>)}</div></div>)}
+              <div className="message-transfer"><button onClick={() => alert("Import Messages preview")}>IMPORT MESSAGES</button><button onClick={() => alert("Export Messages preview")}>EXPORT MESSAGES</button></div>
+            </div>}
             {tab === "functions" && <div className="preview-rule"><b>New rule</b><span>Rule name　 Welcome joiners</span><span>Trigger　 Member joins</span><span>Actions　 + Add action</span></div>}
-            {tab === "messages" && <div className="preview-embed"><b>Bot Name <small>APP</small></b><div>Embed　 Module message<div className="preview-input">Footer text (e.g. discord.gg/your-server)</div></div></div>}
-            <div className="preview-rows">{selected.rows.map((row, i) => <div className="preview-row" key={`${String(row[0])}-${i}`}><div><b>{row[0]}</b><small>{row[1]}</small></div>{tab === "modules" ? <i className={row[2] ? "toggle on" : "toggle"}/> : tab === "team" ? <i className={row[2] ? "check on" : "check"}/> : tab === "console" ? <em>INFO</em> : <i className="row-chevron">↗</i>}</div>)}</div>
+            {tab === "modules" && <div className="preview-rows">{selected.rows.map((row, i) => <div className="preview-row" key={`${String(row[0])}-${i}`}><div><b>{row[0]}</b><small>{row[1]}</small></div><i className={row[2] ? "toggle on" : "toggle"}/></div>)}</div>}
             <div className="preview-foot"><span>● CONNECTED</span><span>CHANGES SAVED AUTOMATICALLY</span></div>
           </div>
         </div>
@@ -251,7 +275,7 @@ function PricingSection() {
   return <section className="pricing-section section-pad" id="pricing">
     <div className="pricing-heading reveal">
       <div><span className="pricing-kicker">CHOOSE YOUR BUILD</span><h2>THE RIGHT PLAN.<br/><i>YOUR KIND OF SCALE.</i></h2></div>
-      <p>Start with the essentials, then unlock more bots, modules and support as your community grows.</p>
+      
     </div>
     <div className="billing-switch-wrap">
       <span className={billing === "monthly" ? "billing-label active" : "billing-label"}>MONTHLY</span>
@@ -412,7 +436,7 @@ export default function HomePage() {
 
     <section className="hero">
       <div className="hero-grid"/>
-      <div className="hero-meta"><span>TOOLS FOR DIGITAL COMMUNITIES</span><span>INDEPENDENT BY DESIGN / 2026</span></div>
+      
       <div className="hero-main reveal">
         <p className="eyebrow"><i/> A DIFFERENT KIND OF COMMUNITY TOOLKIT</p>
         <h1>MAKE<br/><em>SPACE</em><br/>FOR <span>MORE.</span></h1>
@@ -466,14 +490,14 @@ export default function HomePage() {
               </div>
               <div className="gallery-info">
                 <small>{m.type}</small><b>{m.name}</b><span className="module-card-price">{["AI", "TRANSLATION", "SOCIALS"].includes(m.name) ? "$4.99" : "FREE"}</span>
-                <i>{(hoveredModule ?? active) === i ? "SELECTED MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i>
+                <i>{(hoveredModule ?? active) === i ? "ACTIVE MODULE" : "EXPLORE MODULE"} <ArrowUpRight size={13}/></i>
               </div>
             </button>
           )))}
         </div>
       </div>
-      <div className="gallery-description" key={selected.id}><span>SELECTED / {selected.id}</span><p>{selected.copy}</p><b>{selected.stat}</b></div>
-      <div className="module-foot"><span>MORE MODULES. MORE POSSIBILITIES.</span><span>THE RIGHT TOOLS, NOTHING EXTRA.</span></div>
+      <div className="gallery-description" key={selected.id}><p>{selected.copy}</p><b>{selected.stat}</b></div>
+      
     </section>
 
     <section className="studio-section section-pad" id="studio">
